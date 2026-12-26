@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DNA to mRNA Converter</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f4f7f6; }
+    textarea { width: 100%; height: 80px; font-size: 16px; }
+    button { padding: 10px 20px; font-size: 16px; background: #2e7d32; color: white; border: none; margin-top: 10px; }
+    .box { background: white; padding: 15px; margin-top: 15px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2>DNA to mRNA & GC Calculator</h2>
+  <p>Enter a DNA sequence (A, T, G, C):</p>
+  <textarea id="dna" placeholder="Example: ATGCGATACG"></textarea><br>
+  <button onclick="analyze()">Analyze DNA</button>
+
+  <div class="box" id="output">Results will appear here...</div>
+
+  <script>
+    function analyze() {
+      let seq = document.getElementById("dna").value.toUpperCase().replace(/[^ATGC]/g, "");
+      if (!seq) { document.getElementById("output").innerHTML = "Please enter valid A, T, G, C bases."; return; }
+      let mrna = seq.replace(/T/g, "U");
+      let gc = ((seq.match(/[GC]/g) || []).length / seq.length * 100).toFixed(1);
+      document.getElementById("output").innerHTML =
+        "<b>Clean DNA:</b> " + seq + "<br>" +
+        "<b>mRNA Strand:</b> " + mrna + "<br>" +
+        "<b>GC Content:</b> " + gc + "%";
+    }
+  </script>
+</body>
+</html>
